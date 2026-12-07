@@ -1,0 +1,58 @@
+# ============================================================
+#  MetaGuard messages (MiniMessage format)
+#  Colours guide: https://docs.advntr.dev/minimessage/format.html
+#  <prefix> is replaced by the prefix below.
+#  Run /mg reload after editing.
+# ============================================================
+
+prefix: "<dark_gray>[<gradient:#ff5555:#ffaa00>MetaGuard</gradient><dark_gray>]</dark_gray> "
+
+# ---------- Commands ----------
+no-permission: "<prefix><red>You don't have permission to do that."
+players-only: "<prefix><red>Only players can open the menu. Try <white>/mg help</white>."
+reloaded: "<prefix><green>Config and messages reloaded."
+unknown-preset: "<prefix><red>Unknown preset <white><name></white>. Presets: <gray><list>"
+preset-applied: "<prefix><green>Preset <white><preset></white> applied and saved."
+help:
+  - "<gradient:#ff5555:#ffaa00><bold>MetaGuard</bold></gradient> <gray>v<version>"
+  - "<yellow>/mg <gray>- Open the admin menu"
+  - "<yellow>/mg reload <gray>- Reload config.yml and messages.yml"
+  - "<yellow>/mg preset <name> <gray>- Apply a preset (<list>)"
+  - "<yellow>/mg status <gray>- Show active limits and bans"
+
+# ---------- Item caps ----------
+cap-full: "<prefix><red>You can't carry more than <white><limit></white> <item>."
+cap-excess-returned: "<prefix><red>Limit is <white><limit></white> <item>. <gray>Extra items went back into the container."
+cap-excess-dropped: "<prefix><red>Limit is <white><limit></white> <item>. <gray>Extra items were dropped at your feet."
+cap-excess-deleted: "<prefix><red>Limit is <white><limit></white> <item>. <gray>Extra items were removed."
+
+# ---------- Bans ----------
+item-banned: "<prefix><red><item> is banned on this server."
+crystal-banned: "<prefix><red>End crystals are disabled on this server."
+anchor-banned: "<prefix><red>Respawn anchors are disabled outside the Nether."
+armor-removed: "<prefix><red>Banned armor was taken off: <white><item></white>."
+
+# ---------- Cooldowns ----------
+cooldown-active: "<prefix><red><item> is on cooldown for <white><time></white>."
+totem-cooldown: "<prefix><red>Your totem was on cooldown, so it did not save you!"
+
+# ---------- Combat ----------
+combat-enter: "<prefix><red>You are now in combat! <gray>Don't log out."
+combat-leave: "<prefix><green>You are no longer in combat."
+combat-elytra: "<prefix><red>You can't use an elytra while in combat."
+combat-firework: "<prefix><red>You can't firework boost while in combat."
+combat-riptide: "<prefix><red>You can't use riptide while in combat."
+
+# ---------- Action bar / boss bar ----------
+actionbar-combat: "<red>⚔ Combat <white><time>"
+actionbar-cooldown: "<gold><item> <white><time>"
+actionbar-separator: " <dark_gray>| "
+bossbar-combat: "<red>⚔ In Combat <gray>- <white><time>"
+
+# ---------- Menu ----------
+gui-hold-item: "<prefix><red>Put an item on your cursor or hold one in your main hand first."
+gui-cap-added: "<prefix><green>Added a cap for <white><item></white>. Use left/right click to change it."
+gui-cap-exists: "<prefix><yellow><item> already has a cap."
+gui-cap-removed: "<prefix><yellow>Removed the cap for <white><item></white>."
+gui-ban-added: "<prefix><green>Banned <white><item></white>."
+gui-ban-removed: "<prefix><yellow>Unbanned <white><item></white>."

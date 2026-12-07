@@ -1,0 +1,39 @@
+name: MetaGuard
+version: '${version}'
+main: dev.mighty.metaguard.MetaGuard
+api-version: '1.21.4'
+folia-supported: true
+author: Mighty
+description: Lightweight, GUI-driven SMP Item & PvP Meta Limiter.
+
+commands:
+  metaguard:
+    description: Open the MetaGuard admin menu, or run a MetaGuard sub-command.
+    usage: /<command> [reload|preset <name>|status|help]
+    aliases: [mg]
+    permission: metaguard.admin
+
+permissions:
+  metaguard.admin:
+    description: Open the /metaguard menu and use every /mg sub-command.
+    default: op
+  metaguard.bypass:
+    description: Bypass every MetaGuard limit, ban, cooldown and combat rule.
+    default: false
+    children:
+      metaguard.bypass.caps: true
+      metaguard.bypass.bans: true
+      metaguard.bypass.cooldowns: true
+      metaguard.bypass.combat: true
+  metaguard.bypass.caps:
+    description: Bypass item caps.
+    default: false
+  metaguard.bypass.bans:
+    description: Bypass item and mechanic bans.
+    default: false
+  metaguard.bypass.cooldowns:
+    description: Bypass item cooldowns.
+    default: false
+  metaguard.bypass.combat:
+    description: Never get combat tagged and ignore combat rules.
+    default: false

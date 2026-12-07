@@ -1,0 +1,91 @@
+# ============================================================
+#  MetaGuard - SMP Item & PvP Meta Limiter
+#  Most people never need to edit this file.
+#  Use /metaguard (or /mg) in game. Every menu change saves here.
+#  After editing this file by hand, run /mg reload.
+# ============================================================
+
+# Do not change this.
+config-version: 1
+
+# MetaGuard does nothing in these worlds (use the world folder name).
+disabled-worlds: []
+
+# true = players in Creative or Spectator mode ignore every rule.
+ignore-creative-and-spectator: true
+
+# ------------------------------------------------------------
+#  ITEM CAPS
+#  Max number of an item a player can carry.
+#  -1 = unlimited, 0 = not allowed at all.
+# ------------------------------------------------------------
+item-caps:
+  enabled: true
+  # What happens to extra items: DROP (drop at feet) or DELETE.
+  # If a chest is open, extra items go back into the chest first.
+  excess-action: DROP
+  # Count items hidden inside bundles.
+  count-bundle-contents: true
+  # Count items hidden inside shulker boxes in the inventory.
+  count-shulker-contents: true
+  # Re-check every player's inventory this often (seconds). 0 = off.
+  periodic-check-seconds: 10
+  limits:
+    TOTEM_OF_UNDYING: -1
+    ENCHANTED_GOLDEN_APPLE: -1
+    GOLDEN_APPLE: -1
+    ENDER_PEARL: -1
+    WIND_CHARGE: -1
+    COBWEB: -1
+
+# ------------------------------------------------------------
+#  ITEM & MECHANIC BANS
+#  true = banned. Banned items cannot be crafted, equipped or used.
+# ------------------------------------------------------------
+bans:
+  mace: false
+  # Stops end crystal placement and crystal explosion damage to players.
+  end-crystals: false
+  # Still allow placing crystals on bedrock in The End (to respawn the dragon).
+  allow-dragon-respawn-crystals: true
+  # Stops respawn anchors being charged or exploded outside the Nether.
+  respawn-anchors: false
+  # Netherite armor and tools (helmet, chestplate, leggings, boots,
+  # sword, axe, pickaxe, shovel, hoe).
+  netherite: false
+  tipped-arrows: false
+  tnt-minecarts: false
+  # Extra banned items (material names, e.g. TRIDENT).
+  custom-items: []
+
+# ------------------------------------------------------------
+#  ITEM COOLDOWNS (seconds). 0 = off (vanilla behaviour).
+# ------------------------------------------------------------
+cooldowns:
+  # Show a cooldown countdown on the action bar.
+  actionbar: true
+  seconds:
+    ender-pearl: 0
+    wind-charge: 0
+    chorus-fruit: 0
+    # A totem on cooldown will NOT save the player from death.
+    totem: 0
+    # Mace smash (falling) attacks.
+    mace-smash: 0
+    # Riptide tridents (this also pauses normal trident throwing).
+    riptide: 0
+
+# ------------------------------------------------------------
+#  COMBAT RULES
+#  Players get "combat tagged" when they hit or get hit by a player.
+# ------------------------------------------------------------
+combat:
+  enabled: true
+  # How long a combat tag lasts (seconds).
+  duration-seconds: 15
+  # How to show the timer: ACTIONBAR, BOSSBAR or NONE.
+  display: ACTIONBAR
+  # Rules while combat tagged:
+  disable-elytra: false
+  disable-fireworks: false
+  disable-riptide: false
