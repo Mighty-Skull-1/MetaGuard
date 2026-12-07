@@ -145,13 +145,13 @@ The JAR appears in `build/libs/MetaGuard-1.0.0.jar`.
 
 Double-click `run-test.bat`. It will:
 1. Build the plugin.
-2. Download a Paper 1.21.4 test server into `test-server/`.
+2. Download a Paper 1.21.11 test server into `test-server/`.
 3. Start it, run every `/mg` command from the console, then stop it.
 
 The results are saved in `test-run-log.txt`.
 To join the test server yourself, double-click `start-server.bat` and connect to `localhost`.
 
-Tested on Paper 1.21.4 (build 232) with Java 25: no errors, no warnings.
+Tested on Paper 1.21.4 (build 232) and Paper 1.21.11 (build 132) with Java 25: no errors from MetaGuard.
 
 ---
 
