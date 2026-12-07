@@ -8,15 +8,17 @@ description: Lightweight, GUI-driven SMP Item & PvP Meta Limiter.
 
 commands:
   metaguard:
-    description: Open the MetaGuard admin menu, or run a MetaGuard sub-command.
-    usage: /<command> [reload|preset <name>|status|help]
+    description: Open the MetaGuard menu, or see the allowed gear with /mg kit.
+    usage: /<command> [kit|rules|preset <name>|preset save <name>|status|reload|help]
     aliases: [mg]
-    permission: metaguard.admin
 
 permissions:
   metaguard.admin:
     description: Open the /metaguard menu and use every /mg sub-command.
     default: op
+  metaguard.kit:
+    description: Use /mg kit and /mg rules to see the allowed gear and rules.
+    default: true
   metaguard.bypass:
     description: Bypass every MetaGuard limit, ban, cooldown and combat rule.
     default: false
@@ -25,6 +27,8 @@ permissions:
       metaguard.bypass.bans: true
       metaguard.bypass.cooldowns: true
       metaguard.bypass.combat: true
+      metaguard.bypass.enchants: true
+      metaguard.bypass.damage: true
   metaguard.bypass.caps:
     description: Bypass item caps.
     default: false
@@ -36,4 +40,10 @@ permissions:
     default: false
   metaguard.bypass.combat:
     description: Never get combat tagged and ignore combat rules.
+    default: false
+  metaguard.bypass.enchants:
+    description: Keep enchantments above the enchant caps.
+    default: false
+  metaguard.bypass.damage:
+    description: Ignore the mace and explosion damage caps (take full damage).
     default: false

@@ -25,6 +25,7 @@ That is why the same JAR works on 1.21.4 and on 26.x.
 
 ### 🎛️ In-game admin menu
 Type `/mg` to open it. Every change saves to `config.yml` straight away.
+Sections: Item Caps, Bans, Cooldowns, Combat Rules, Enchant & Damage Caps, SMP Utilities, Presets, and a **Current Rules Overview**.
 Menus are protected, so items can't be taken out or duplicated.
 
 ### 🧱 Item Caps
@@ -68,29 +69,65 @@ Optional rules while tagged:
 - No firework boosting
 - No riptide
 
-### ⚡ One-Click SMP Presets
-Each preset asks you to confirm first.
+### 📈 Enchant & Damage Caps
+- **Enchantment level limiter** – set a max level for any enchantment (e.g. Protection 3, Sharpness 4, Breach 2, Density 3). Set it to `0` to ban an enchantment like Thorns. Over-capped items are lowered when they are equipped, held, made (anvil, enchanting table, smithing) or used to attack.
+- **Mace damage cap** – a hard limit on how much damage one mace hit can do. Nerf the mace without banning it.
+- **Explosion damage cap** – a hard limit on End Crystal, Respawn Anchor and TNT Minecart damage to players.
 
-| Preset | What it does |
-|---|---|
-| **Balanced SMP** | Cap 2 Totems, 16 Pearls, no Elytra in combat |
-| **No-Crystal / Mace Cap** | Ban End Crystals & Anchor PvP, 10s Mace cooldown, cap 1 Totem |
-| **Lifesteal Meta** | Cap 2 Totems, 8 Cobwebs, 16 Wind Charges, 15s combat Elytra lock |
-| **Reset to Vanilla** | Clears every restriction |
+### 🛠️ SMP Utilities
+- **Check mode** – `STRICT` (checks caps on pickup, clicks, crafting and swaps) or `ON_HIT` (extra items only drop when you get hit by a player).
+- **Invisible kills** – if the killer was invisible, their name is hidden in the death message.
+- **Instant villager restock** – villagers restock on open, with no price increases.
+- **Explosion-proof items** – dropped loot can't be destroyed by crystals or TNT.
+- **Global craft limits** – a server-wide limit on how many of an item can ever be crafted (e.g. only 1 Mace). Counts are saved in `data.yml`.
+
+### ⚡ 9 SMP Presets
+Left-click a preset to **preview its kit**. Shift + left-click to apply it straight away.
+
+| Preset | Key | Highlights |
+|---|---|---|
+| **Lifesteal SMP** | `lifesteal` | Cap 2 Totems, 16 Pearls, 16 Wind Charges, 8 Cobwebs; Mace cap 14; Elytra locked in combat; Invisible kills; Explosion-proof items |
+| **DonutSMP Style** | `donutsmp` | Cap 4 Totems, 16 Pearls; Crystals & Anchors with explosion cap 12; Villager restock; Explosion-proof items |
+| **Unstable SMP Style** | `unstable` | Mace cap 18; Crystals, Anchors, Cobwebs, Wind Charges allowed; Invisible kills |
+| **Bliss / Infuse SMP** | `bliss-infuse` | Cap 1 Totem, 16 Pearls; Ban Crystals, Anchors, Mace; Elytra locked in combat |
+| **Competitive / Netherite Pot** | `netherite-pot` | Thorns banned; Cap 2 Totems, 16 Pearls; Ban Crystals, Anchors, Mace; Elytra locked |
+| **Mace / Trial SMP** | `mace-smp` | Breach 2, Density 3; Mace cap 16; 10s smash cooldown; Cap 32 Wind Charges, 16 Pearls, 2 Totems |
+| **Crystal PvP / Anarchy** | `cpvp` | Crystals, Obsidian, Anchors, Glowstone allowed; Cap 6 Totems, 16 Pearls; Explosion-proof items |
+| **Early-Game / Diamond SMP** | `diamond-smp` | Ban Netherite, Crystals, Anchors, Mace; Protection 3, Sharpness 4; Cap 1 Totem |
+| **Vanilla+ Chill SMP** | `vanilla-plus` | No bans or caps; Villager restock; Explosion-proof items |
+
+Plus **Reset to Vanilla** (`vanilla`), and your own presets: set up the rules, then `/mg preset save <name>`.
+
+When the preset changes, every player gets a message with a clickable **/mg kit** link (can be turned off).
+
+### 👀 Visual Kit Preview
+A read-only 54-slot screen that shows a preset at a glance:
+- **Row 1:** preset info, the best allowed armor (with max enchantments) and the offhand item
+- **Row 2:** the active rules (combat lock, damage caps, invisible kills, and more)
+- **Row 3:** the PvP hotbar, with stack sizes matching the item caps (e.g. "Max Allowed: 2 | Cooldown: 15s")
+- **Row 4:** extra potions and utilities
+- **Row 5:** everything that is **banned** in red
+- **Row 6:** Back, **Apply This Preset** (admins) and Close
+
+Players can open the live server rules any time with **`/mg kit`** (or `/mg rules`).
 
 ---
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `/metaguard` or `/mg` | Opens the admin menu |
-| `/mg reload` | Reloads `config.yml` and `messages.yml` |
-| `/mg preset <name>` | Applies a preset (`balanced`, `no-crystal`, `lifesteal`, `vanilla`). Works from console. |
-| `/mg status` | Shows all active limits and bans in chat |
-| `/mg help` | Shows the command list |
+| Command | What it does | Permission |
+|---|---|---|
+| `/metaguard` or `/mg` | Opens the admin menu (players without admin see the kit preview) | `metaguard.admin` |
+| `/mg kit` or `/mg rules` | Shows the allowed gear and rules | `metaguard.kit` |
+| `/mg preset <name>` | Applies a preset and announces it | `metaguard.admin` |
+| `/mg preset save <name>` | Saves the current rules as a custom preset | `metaguard.admin` |
+| `/mg preset delete <name>` | Deletes a custom preset | `metaguard.admin` |
+| `/mg preset list` | Lists every preset | `metaguard.admin` |
+| `/mg status` | Shows every active rule in chat | `metaguard.admin` |
+| `/mg reload` | Reloads `config.yml`, `messages.yml`, `presets.yml` and `data.yml` | `metaguard.admin` |
+| `/mg help` | Shows the command list | everyone |
 
-All commands have tab completion.
+All commands have tab completion. `/mg preset` also works from the console.
 
 ---
 
@@ -98,12 +135,15 @@ All commands have tab completion.
 
 | Permission | What it does | Default |
 |---|---|---|
-| `metaguard.admin` | Use `/metaguard` and every sub-command | OP |
-| `metaguard.bypass` | Bypass **all** limits, bans, cooldowns and combat rules | Nobody |
-| `metaguard.bypass.caps` | Bypass item caps | Nobody |
+| `metaguard.admin` | Use the admin menu and every admin command | OP |
+| `metaguard.kit` | Use `/mg kit` and `/mg rules` | Everyone |
+| `metaguard.bypass` | Bypass **all** MetaGuard rules | Nobody |
+| `metaguard.bypass.caps` | Bypass item caps and global craft limits | Nobody |
 | `metaguard.bypass.bans` | Bypass item & mechanic bans | Nobody |
 | `metaguard.bypass.cooldowns` | Bypass item cooldowns | Nobody |
 | `metaguard.bypass.combat` | Never get combat tagged | Nobody |
+| `metaguard.bypass.enchants` | Keep enchantments above the caps | Nobody |
+| `metaguard.bypass.damage` | Ignore the mace and explosion damage caps | Nobody |
 
 > Bypass is **off for OPs by default**, so you can test your own rules.
 > Give it with a permissions plugin (like LuckPerms) if you want it.
@@ -114,6 +154,8 @@ All commands have tab completion.
 
 - `config.yml` – every setting, with comments. The menu writes to this file.
 - `messages.yml` – every message, in [MiniMessage](https://docs.advntr.dev/minimessage/format.html) format.
+- `presets.yml` – your custom presets (made with `/mg preset save <name>`).
+- `data.yml` – server-wide craft counts for global craft limits.
 
 Useful options that are only in `config.yml`:
 - `disabled-worlds` – MetaGuard does nothing in these worlds.
@@ -126,7 +168,7 @@ Run `/mg reload` after editing a file by hand.
 
 ## Installing
 
-1. Put `MetaGuard-1.0.0.jar` in your server's `plugins` folder.
+1. Put `MetaGuard-1.1.0.jar` in your server's `plugins` folder.
 2. Restart the server.
 3. Type `/mg` in game.
 
@@ -139,7 +181,7 @@ gradlew build
 ```
 
 On Windows, use `gradlew.bat build`.
-The JAR appears in `build/libs/MetaGuard-1.0.0.jar`.
+The JAR appears in `build/libs/MetaGuard-1.1.0.jar`.
 
 ### Quick test (Windows)
 

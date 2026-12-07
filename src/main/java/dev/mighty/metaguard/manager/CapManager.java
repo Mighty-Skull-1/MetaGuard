@@ -1,5 +1,6 @@
 package dev.mighty.metaguard.manager;
 
+import dev.mighty.metaguard.config.CheckMode;
 import dev.mighty.metaguard.config.ExcessAction;
 import dev.mighty.metaguard.config.Messages;
 import dev.mighty.metaguard.config.Settings;
@@ -65,6 +66,11 @@ public final class CapManager {
 
     public boolean isExempt(Player player) {
         return !settings.capsEnabled() || rules.exempt(player, Perms.Category.CAPS);
+    }
+
+    /** True in STRICT mode (check on every inventory change). False in ON_HIT mode. */
+    public boolean strict() {
+        return settings.capCheckMode() == CheckMode.STRICT;
     }
 
     // =====================================================================

@@ -1,21 +1,32 @@
 package dev.mighty.metaguard.gui;
 
 import dev.mighty.metaguard.MetaGuard;
-import dev.mighty.metaguard.config.Messages;
-import dev.mighty.metaguard.preset.Preset;
 import dev.mighty.metaguard.util.ItemBuilder;
-import dev.mighty.metaguard.util.MaterialUtil;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
-/** "Are you sure?" screen before a preset is applied. */
+import java.util.function.Supplier;
+
+/** Generic "Are you sure?" screen. */
 public final class ConfirmMenu extends Menu {
 
-    private final Preset preset;
+    private final ItemStack info;
+    private final String confirmText;
+    private final Runnable onConfirm;
+    private final Supplier<Menu> onCancel;
 
-    public ConfirmMenu(MetaGuard plugin, Player viewer, Preset preset) {
-        super(plugin, viewer, 3, "<dark_gray>Apply <dark_purple>" + preset.displayName() + "<dark_gray>?");
-        this.preset = preset;
+    /**
+     * @param onConfirm runs on Confirm. It should open the next menu itself.
+     * @param onCancel  the menu Cancel goes back to.
+     */
+    public ConfirmMenu(MetaGuard plugin, Player viewer, String title, ItemStack info, String confirmText,
+                       Runnable onConfirm, Supplier<Menu> onCancel) {
+        super(plugin, viewer, 3, title);
+        this.info = info;
+        this.confirmText = confirmText;
+        this.onConfirm = onConfirm;
+        this.onCancel = onCancel;
     }
 
     @Override
@@ -24,23 +35,17 @@ public final class ConfirmMenu extends Menu {
 
         set(11, new ItemBuilder(Material.LIME_CONCRETE)
                 .name("<green><bold>Confirm")
-                .lore("<gray>Apply <white>" + preset.displayName())
-                .lore("<gray>and save it to config.yml.")
+                .lore("<gray>" + confirmText)
                 .build(), e -> {
-            plugin.presets().apply(preset);
-            plugin.messages().send(viewer, "preset-applied", Messages.value("preset", preset.displayName()));
             playSuccess();
-            new MainMenu(plugin, viewer).open();
+            onConfirm.run();
         });
 
-        set(13, new ItemBuilder(MaterialUtil.resolveOr(preset.iconName(), Material.PAPER))
-                .name("<light_purple>" + preset.displayName())
-                .lore(preset.summary())
-                .build());
+        set(13, info);
 
         set(15, new ItemBuilder(Material.RED_CONCRETE)
                 .name("<red><bold>Cancel")
                 .lore("<gray>Go back without changing anything.")
-                .build(), e -> new PresetsMenu(plugin, viewer).open());
+                .build(), e -> onCancel.get().open());
     }
 }

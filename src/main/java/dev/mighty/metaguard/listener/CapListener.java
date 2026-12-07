@@ -4,6 +4,7 @@ import dev.mighty.metaguard.config.Messages;
 import dev.mighty.metaguard.config.Settings;
 import dev.mighty.metaguard.gui.Menu;
 import dev.mighty.metaguard.manager.CapManager;
+import dev.mighty.metaguard.util.Attackers;
 import dev.mighty.metaguard.util.Text;
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.Material;
@@ -13,6 +14,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -44,7 +46,7 @@ public final class CapListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPickup(EntityPickupItemEvent event) {
-        if (!(event.getEntity() instanceof Player player) || caps.isExempt(player)) {
+        if (!caps.strict() || !(event.getEntity() instanceof Player player) || caps.isExempt(player)) {
             return;
         }
         Map<Material, Integer> active = settings.activeCaps();
@@ -104,7 +106,7 @@ public final class CapListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onCraft(CraftItemEvent event) {
-        if (!(event.getWhoClicked() instanceof Player player) || caps.isExempt(player)) {
+        if (!caps.strict() || !(event.getWhoClicked() instanceof Player player) || caps.isExempt(player)) {
             return;
         }
         ItemStack result = event.getRecipe().getResult();
@@ -141,8 +143,22 @@ public final class CapListener implements Listener {
     }
 
     private void schedule(HumanEntity who, Inventory top) {
-        if (who instanceof Player player && !caps.isExempt(player)) {
+        if (caps.strict() && who instanceof Player player && !caps.isExempt(player)) {
             caps.scheduleEnforce(player, storageContainer(top));
+        }
+    }
+
+    // ---------------------------------------------------------------- ON_HIT mode
+
+    /** ON_HIT mode: extra capped items drop only when a player gets hit by another player. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPvpHit(EntityDamageByEntityEvent event) {
+        if (caps.strict() || !(event.getEntity() instanceof Player victim) || caps.isExempt(victim)) {
+            return;
+        }
+        Player attacker = Attackers.resolve(event.getDamager());
+        if (attacker != null && !attacker.equals(victim)) {
+            caps.enforce(victim, null);
         }
     }
 

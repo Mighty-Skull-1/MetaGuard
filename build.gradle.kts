@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "dev.mighty"
-version = "1.0.0"
+version = "1.1.0"
 description = "Lightweight, GUI-driven SMP Item & PvP Meta Limiter"
 
 repositories {

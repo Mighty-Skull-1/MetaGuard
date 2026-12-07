@@ -32,7 +32,7 @@ public final class MenuListener implements Listener {
         Inventory clicked = event.getClickedInventory();
         if (clicked != null && clicked.getHolder(false) == menu) {
             event.setCancelled(true);
-            if (!player.hasPermission(Perms.ADMIN)) {
+            if (menu.adminOnly() && !player.hasPermission(Perms.ADMIN)) {
                 SchedulerUtil.runForEntity(player, player::closeInventory);
                 return;
             }

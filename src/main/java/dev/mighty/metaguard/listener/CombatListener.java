@@ -3,12 +3,9 @@ package dev.mighty.metaguard.listener;
 import com.destroystokyo.paper.event.player.PlayerElytraBoostEvent;
 import dev.mighty.metaguard.config.Messages;
 import dev.mighty.metaguard.manager.CombatManager;
+import dev.mighty.metaguard.util.Attackers;
 import org.bukkit.Material;
-import org.bukkit.entity.AreaEffectCloud;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
-import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -36,29 +33,12 @@ public final class CombatListener implements Listener {
         if (!(event.getEntity() instanceof Player victim)) {
             return;
         }
-        Player attacker = resolveAttacker(event.getDamager());
+        Player attacker = Attackers.resolve(event.getDamager());
         if (attacker == null || attacker.equals(victim)) {
             return;
         }
         combat.tag(victim);
         combat.tag(attacker);
-    }
-
-    /** Finds the player behind a hit: direct, projectile, TNT or lingering potion cloud. */
-    private static Player resolveAttacker(Entity damager) {
-        if (damager instanceof Player player) {
-            return player;
-        }
-        if (damager instanceof Projectile projectile && projectile.getShooter() instanceof Player shooter) {
-            return shooter;
-        }
-        if (damager instanceof TNTPrimed tnt && tnt.getSource() instanceof Player source) {
-            return source;
-        }
-        if (damager instanceof AreaEffectCloud cloud && cloud.getSource() instanceof Player source) {
-            return source;
-        }
-        return null;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

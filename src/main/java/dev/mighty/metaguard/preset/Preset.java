@@ -1,43 +1,34 @@
 package dev.mighty.metaguard.preset;
 
+import dev.mighty.metaguard.util.MaterialUtil;
+import org.bukkit.Material;
+
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
-/** Built-in one-click SMP presets. */
-public enum Preset {
+/** A named preset (built-in or custom) and the rules it applies. */
+public final class Preset {
 
-    BALANCED("balanced", "Balanced SMP", "TOTEM_OF_UNDYING", List.of(
-            "<gray>• Cap <white>2</white> Totems of Undying",
-            "<gray>• Cap <white>16</white> Ender Pearls",
-            "<gray>• Elytra disabled in combat")),
-
-    NO_CRYSTAL("no-crystal", "No-Crystal / Mace Cap", "END_CRYSTAL", List.of(
-            "<gray>• Ban End Crystals",
-            "<gray>• Ban Respawn Anchor PvP",
-            "<gray>• <white>10s</white> Mace smash cooldown",
-            "<gray>• Cap <white>1</white> Totem of Undying")),
-
-    LIFESTEAL("lifesteal", "Lifesteal Meta", "NETHER_STAR", List.of(
-            "<gray>• Cap <white>2</white> Totems of Undying",
-            "<gray>• Cap <white>8</white> Cobwebs",
-            "<gray>• Cap <white>16</white> Wind Charges",
-            "<gray>• <white>15s</white> combat tag, Elytra locked")),
-
-    VANILLA("vanilla", "Reset to Vanilla", "GRASS_BLOCK", List.of(
-            "<gray>• Clears every cap, ban and cooldown",
-            "<gray>• Clears the custom banned items list",
-            "<gray>• Turns the combat tagger off"));
+    private static final Pattern VALID_KEY = Pattern.compile("[a-z0-9_-]{1,32}");
 
     private final String key;
     private final String displayName;
     private final String iconName;
     private final List<String> summary;
+    private final String offhandName;
+    private final PresetProfile profile;
+    private final boolean builtIn;
 
-    Preset(String key, String displayName, String iconName, List<String> summary) {
+    public Preset(String key, String displayName, String iconName, List<String> summary,
+                  String offhandName, PresetProfile profile, boolean builtIn) {
         this.key = key;
         this.displayName = displayName;
         this.iconName = iconName;
-        this.summary = summary;
+        this.summary = List.copyOf(summary);
+        this.offhandName = offhandName;
+        this.profile = profile;
+        this.builtIn = builtIn;
     }
 
     public String key() {
@@ -48,28 +39,33 @@ public enum Preset {
         return displayName;
     }
 
-    public String iconName() {
-        return iconName;
+    public Material icon() {
+        return MaterialUtil.resolveOr(iconName, Material.PAPER);
     }
 
     public List<String> summary() {
         return summary;
     }
 
-    public static Preset fromKey(String raw) {
+    /** What the kit preview shows in the offhand slot. */
+    public Material offhand() {
+        return MaterialUtil.resolveOr(offhandName, Material.TOTEM_OF_UNDYING);
+    }
+
+    public PresetProfile profile() {
+        return profile;
+    }
+
+    public boolean builtIn() {
+        return builtIn;
+    }
+
+    /** Lower-case key for /mg preset; returns null if the name has bad characters. */
+    public static String toKey(String raw) {
         if (raw == null) {
             return null;
         }
-        String key = raw.toLowerCase(Locale.ROOT).replace('_', '-');
-        for (Preset preset : values()) {
-            if (preset.key.equals(key)) {
-                return preset;
-            }
-        }
-        return null;
-    }
-
-    public static List<String> keys() {
-        return java.util.Arrays.stream(values()).map(Preset::key).toList();
+        String key = raw.trim().toLowerCase(Locale.ROOT).replace(' ', '-');
+        return VALID_KEY.matcher(key).matches() ? key : null;
     }
 }

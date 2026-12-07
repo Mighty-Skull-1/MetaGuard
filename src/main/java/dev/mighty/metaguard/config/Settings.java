@@ -371,4 +371,203 @@ public final class Settings {
         combatBlockFireworks = false;
         combatBlockRiptide = false;
     }
+
+    // =====================================================================
+    // Item cap check mode
+    // =====================================================================
+
+    private volatile CheckMode capCheckMode = CheckMode.STRICT;
+
+    public CheckMode capCheckMode() {
+        return capCheckMode;
+    }
+
+    public void setCapCheckMode(CheckMode mode) {
+        this.capCheckMode = mode == null ? CheckMode.STRICT : mode;
+    }
+
+    // =====================================================================
+    // Enchantment level caps (key -> max level, 0 = not allowed)
+    // =====================================================================
+
+    public static final int MAX_ENCHANT_LEVEL = 255;
+
+    private volatile boolean enchantCapsEnabled;
+    private final Map<String, Integer> enchantCaps = new ConcurrentHashMap<>();
+
+    public boolean enchantCapsEnabled() {
+        return enchantCapsEnabled;
+    }
+
+    public void setEnchantCapsEnabled(boolean value) {
+        this.enchantCapsEnabled = value;
+    }
+
+    /** The cap for an enchantment key, or -1 when it has no cap. */
+    public int enchantCap(String key) {
+        Integer value = enchantCaps.get(key);
+        return value == null ? -1 : value;
+    }
+
+    public void setEnchantCap(String key, int level) {
+        if (level < 0) {
+            enchantCaps.remove(key);
+        } else {
+            enchantCaps.put(key, Math.min(level, MAX_ENCHANT_LEVEL));
+        }
+    }
+
+    public Map<String, Integer> enchantCaps() {
+        return new java.util.TreeMap<>(enchantCaps);
+    }
+
+    public void setEnchantCaps(Map<String, Integer> caps) {
+        enchantCaps.clear();
+        caps.forEach(this::setEnchantCap);
+    }
+
+    // =====================================================================
+    // Damage caps
+    // =====================================================================
+
+    public static final double MAX_DAMAGE_CAP = 100.0;
+
+    private volatile boolean maceCapEnabled;
+    private volatile double maceCap = 14.0;
+    private volatile boolean explosionCapEnabled;
+    private volatile double explosionCap = 12.0;
+
+    public boolean maceCapEnabled() {
+        return maceCapEnabled;
+    }
+
+    public void setMaceCapEnabled(boolean value) {
+        this.maceCapEnabled = value;
+    }
+
+    public double maceCap() {
+        return maceCap;
+    }
+
+    public void setMaceCap(double value) {
+        this.maceCap = clampDamage(value);
+    }
+
+    public boolean explosionCapEnabled() {
+        return explosionCapEnabled;
+    }
+
+    public void setExplosionCapEnabled(boolean value) {
+        this.explosionCapEnabled = value;
+    }
+
+    public double explosionCap() {
+        return explosionCap;
+    }
+
+    public void setExplosionCap(double value) {
+        this.explosionCap = clampDamage(value);
+    }
+
+    private static double clampDamage(double value) {
+        double rounded = Math.round(value * 2.0) / 2.0;
+        return Math.max(0.5, Math.min(MAX_DAMAGE_CAP, rounded));
+    }
+
+    // =====================================================================
+    // SMP utilities
+    // =====================================================================
+
+    private volatile boolean invisibleKills;
+    private volatile boolean villagerRestock;
+    private volatile boolean explosionProofItems;
+
+    public boolean invisibleKills() {
+        return invisibleKills;
+    }
+
+    public void setInvisibleKills(boolean value) {
+        this.invisibleKills = value;
+    }
+
+    public boolean villagerRestock() {
+        return villagerRestock;
+    }
+
+    public void setVillagerRestock(boolean value) {
+        this.villagerRestock = value;
+    }
+
+    public boolean explosionProofItems() {
+        return explosionProofItems;
+    }
+
+    public void setExplosionProofItems(boolean value) {
+        this.explosionProofItems = value;
+    }
+
+    // =====================================================================
+    // Global (server-wide) craft limits
+    // =====================================================================
+
+    private volatile boolean globalCraftLimitsEnabled;
+    private final Map<Material, Integer> globalCraftLimits = new ConcurrentHashMap<>();
+
+    public boolean globalCraftLimitsEnabled() {
+        return globalCraftLimitsEnabled;
+    }
+
+    public void setGlobalCraftLimitsEnabled(boolean value) {
+        this.globalCraftLimitsEnabled = value;
+    }
+
+    /** Server-wide craft limit for an item, or -1 when it has none. */
+    public int globalCraftLimit(Material material) {
+        Integer value = globalCraftLimits.get(material);
+        return value == null ? -1 : value;
+    }
+
+    public void setGlobalCraftLimit(Material material, int limit) {
+        if (limit < 0) {
+            globalCraftLimits.remove(material);
+        } else {
+            globalCraftLimits.put(material, Math.min(limit, 100000));
+        }
+    }
+
+    public Map<Material, Integer> globalCraftLimits() {
+        Map<Material, Integer> sorted = new LinkedHashMap<>();
+        globalCraftLimits.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey(Comparator.comparing(Material::name)))
+                .forEach(e -> sorted.put(e.getKey(), e.getValue()));
+        return sorted;
+    }
+
+    public void clearGlobalCraftLimits() {
+        globalCraftLimits.clear();
+    }
+
+    // =====================================================================
+    // Presets
+    // =====================================================================
+
+    private volatile String activePreset = "";
+    private volatile boolean broadcastPresetSwitch = true;
+
+    /** Key of the last applied preset ("" when none). */
+    public String activePreset() {
+        return activePreset;
+    }
+
+    public void setActivePreset(String key) {
+        this.activePreset = key == null ? "" : key;
+    }
+
+    public boolean broadcastPresetSwitch() {
+        return broadcastPresetSwitch;
+    }
+
+    public void setBroadcastPresetSwitch(boolean value) {
+        this.broadcastPresetSwitch = value;
+    }
 }

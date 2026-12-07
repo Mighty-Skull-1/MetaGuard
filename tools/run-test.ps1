@@ -33,7 +33,7 @@ try {
     Pop-Location
     if ($buildCode -ne 0) { throw "Gradle build failed (exit $buildCode)" }
 
-    $jar = Get-ChildItem (Join-Path $root 'build\libs') -Filter 'MetaGuard-*.jar' | Select-Object -First 1
+    $jar = Get-ChildItem (Join-Path $root 'build\libs') -Filter 'MetaGuard-*.jar' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $jar) { throw 'No JAR found in build\libs' }
     Write-Host "Built: $($jar.FullName) ($($jar.Length) bytes)"
 
@@ -113,8 +113,12 @@ try {
     if (-not $ready) { Get-Content (Join-Path $srv 'console.txt') -ErrorAction SilentlyContinue | Select-Object -Last 40 | ForEach-Object { "$_" }
         throw 'Server did not finish starting in time (or crashed). See test-server\console.txt' }
 
-    $commands = @('plugins', 'mg status', 'mg preset balanced', 'mg status', 'mg preset no-crystal', 'mg status',
-                  'mg preset lifesteal', 'mg preset vanilla', 'mg reload', 'mg status', 'mg help', 'stop')
+    $commands = @('plugins', 'mg help', 'mg preset list', 'mg kit',
+                  'mg preset lifesteal', 'mg status', 'mg preset donutsmp', 'mg preset unstable',
+                  'mg preset bliss-infuse', 'mg preset netherite-pot', 'mg preset mace-smp', 'mg status',
+                  'mg preset cpvp', 'mg preset diamond-smp', 'mg status', 'mg preset vanilla-plus',
+                  'mg preset save my-test', 'mg preset list', 'mg preset delete my-test',
+                  'mg preset vanilla', 'mg reload', 'mg status', 'stop')
     foreach ($cmd in $commands) {
         Write-Host "> $cmd"
         $proc.StandardInput.WriteLine($cmd)

@@ -5,6 +5,7 @@ import dev.mighty.metaguard.manager.BanManager;
 import dev.mighty.metaguard.manager.CapManager;
 import dev.mighty.metaguard.manager.CombatManager;
 import dev.mighty.metaguard.manager.CooldownManager;
+import dev.mighty.metaguard.manager.EnchantManager;
 import dev.mighty.metaguard.manager.HudManager;
 import dev.mighty.metaguard.util.SchedulerUtil;
 import org.bukkit.entity.Player;
@@ -25,15 +26,17 @@ public final class PlayerConnectionListener implements Listener {
     private final BanManager bans;
     private final CombatManager combat;
     private final CooldownManager cooldowns;
+    private final EnchantManager enchants;
 
     public PlayerConnectionListener(Messages messages, HudManager hud, CapManager caps, BanManager bans,
-                                    CombatManager combat, CooldownManager cooldowns) {
+                                    CombatManager combat, CooldownManager cooldowns, EnchantManager enchants) {
         this.messages = messages;
         this.hud = hud;
         this.caps = caps;
         this.bans = bans;
         this.combat = combat;
         this.cooldowns = cooldowns;
+        this.enchants = enchants;
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -43,7 +46,10 @@ public final class PlayerConnectionListener implements Listener {
         SchedulerUtil.runForEntityLater(player, 20L, () -> {
             if (player.isOnline()) {
                 bans.stripBannedArmor(player);
-                caps.enforce(player, null);
+                enchants.clampAll(player);
+                if (caps.strict()) {
+                    caps.enforce(player, null);
+                }
             }
         });
     }

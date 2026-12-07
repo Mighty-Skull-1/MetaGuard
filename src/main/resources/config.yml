@@ -30,6 +30,9 @@ item-caps:
   count-shulker-contents: true
   # Re-check every player's inventory this often (seconds). 0 = off.
   periodic-check-seconds: 10
+  # STRICT = check on pickup, inventory clicks/drags, crafting and hand swaps.
+  # ON_HIT = only check (and drop extra items) when hit by another player.
+  check-mode: STRICT
   limits:
     TOTEM_OF_UNDYING: -1
     ENCHANTED_GOLDEN_APPLE: -1
@@ -89,3 +92,53 @@ combat:
   disable-elytra: false
   disable-fireworks: false
   disable-riptide: false
+
+# ------------------------------------------------------------
+#  ENCHANTMENT LEVEL CAPS
+#  Max level allowed per enchantment. 0 = not allowed at all.
+#  Over-capped items are lowered when equipped, held, crafted
+#  (anvil / enchanting table / smithing) or used to attack.
+#  Use vanilla names, e.g. protection, sharpness, breach, density, thorns.
+# ------------------------------------------------------------
+enchant-caps:
+  enabled: false
+  limits: {}
+
+# ------------------------------------------------------------
+#  DAMAGE CAPS (in half-hearts: 20.0 = full health)
+# ------------------------------------------------------------
+damage-caps:
+  # Most damage one mace hit can do (nerf the mace without banning it).
+  mace:
+    enabled: false
+    max-damage: 14.0
+  # Most damage an End Crystal, Respawn Anchor or TNT Minecart explosion can do to a player.
+  explosion:
+    enabled: false
+    max-damage: 12.0
+
+# ------------------------------------------------------------
+#  SMP UTILITIES
+# ------------------------------------------------------------
+utilities:
+  # Hide the killer's name in the death message if they were invisible.
+  invisible-kills: false
+  # Villagers restock every trade when you open them, with no price increases.
+  instant-villager-restock: false
+  # Dropped items can't be destroyed by explosions.
+  explosion-proof-items: false
+  # Server-wide limit on how many of an item can EVER be crafted (e.g. MACE: 1).
+  # Counts are saved in data.yml.
+  global-craft-limits:
+    enabled: false
+    limits: {}
+
+# ------------------------------------------------------------
+#  PRESETS
+#  Custom presets are saved in presets.yml (/mg preset save <name>).
+# ------------------------------------------------------------
+presets:
+  # The last preset applied. Shown by /mg kit.
+  active: ''
+  # Tell everyone (with a clickable /mg kit link) when the preset changes.
+  broadcast-on-switch: true

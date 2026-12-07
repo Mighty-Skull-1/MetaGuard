@@ -7,6 +7,7 @@ public final class Perms {
 
     public static final String ADMIN = "metaguard.admin";
     public static final String BYPASS = "metaguard.bypass";
+    public static final String KIT = "metaguard.kit";
 
     private Perms() {
     }
@@ -16,7 +17,9 @@ public final class Perms {
         CAPS("caps"),
         BANS("bans"),
         COOLDOWNS("cooldowns"),
-        COMBAT("combat");
+        COMBAT("combat"),
+        ENCHANTS("enchants"),
+        DAMAGE("damage");
 
         private final String key;
 

@@ -45,6 +45,11 @@ public abstract class Menu implements InventoryHolder {
         return inventory;
     }
 
+    /** Admin-only menus close for players without metaguard.admin. */
+    protected boolean adminOnly() {
+        return true;
+    }
+
     /** Fills the inventory. Called on open and after every change. */
     protected abstract void draw();
 

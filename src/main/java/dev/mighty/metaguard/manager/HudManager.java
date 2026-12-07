@@ -150,7 +150,7 @@ public final class HudManager {
 
         // Periodic inventory check for caps.
         int interval = settings.capCheckSeconds();
-        if (interval > 0) {
+        if (interval > 0 && caps.strict()) {
             int ticks = capTicks.merge(uuid, 1, Integer::sum);
             if (ticks * PERIOD_TICKS >= interval * 20L) {
                 capTicks.put(uuid, 0);

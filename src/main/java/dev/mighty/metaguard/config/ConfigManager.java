@@ -1,5 +1,6 @@
 package dev.mighty.metaguard.config;
 
+import dev.mighty.metaguard.util.EnchantUtil;
 import dev.mighty.metaguard.util.MaterialUtil;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -92,6 +93,51 @@ public final class ConfigManager {
             settings.setCombatBlockElytra(c.getBoolean("combat.disable-elytra", false));
             settings.setCombatBlockFireworks(c.getBoolean("combat.disable-fireworks", false));
             settings.setCombatBlockRiptide(c.getBoolean("combat.disable-riptide", false));
+
+            // Check mode
+            settings.setCapCheckMode(CheckMode.parse(c.getString("item-caps.check-mode", "STRICT")));
+
+            // Enchant caps
+            settings.setEnchantCapsEnabled(c.getBoolean("enchant-caps.enabled", false));
+            Map<String, Integer> enchantCaps = new java.util.TreeMap<>();
+            ConfigurationSection enchantSection = c.getConfigurationSection("enchant-caps.limits");
+            if (enchantSection != null) {
+                for (String key : enchantSection.getKeys(false)) {
+                    if (EnchantUtil.byKey(key) == null) {
+                        logger.warning("enchant-caps.limits: '" + key + "' is not an enchantment on this server. It is kept but has no effect.");
+                    }
+                    enchantCaps.put(EnchantUtil.normalize(key), Math.max(0, enchantSection.getInt(key, 0)));
+                }
+            }
+            settings.setEnchantCaps(enchantCaps);
+
+            // Damage caps
+            settings.setMaceCapEnabled(c.getBoolean("damage-caps.mace.enabled", false));
+            settings.setMaceCap(c.getDouble("damage-caps.mace.max-damage", 14.0));
+            settings.setExplosionCapEnabled(c.getBoolean("damage-caps.explosion.enabled", false));
+            settings.setExplosionCap(c.getDouble("damage-caps.explosion.max-damage", 12.0));
+
+            // Utilities
+            settings.setInvisibleKills(c.getBoolean("utilities.invisible-kills", false));
+            settings.setVillagerRestock(c.getBoolean("utilities.instant-villager-restock", false));
+            settings.setExplosionProofItems(c.getBoolean("utilities.explosion-proof-items", false));
+            settings.setGlobalCraftLimitsEnabled(c.getBoolean("utilities.global-craft-limits.enabled", false));
+            settings.clearGlobalCraftLimits();
+            ConfigurationSection craftSection = c.getConfigurationSection("utilities.global-craft-limits.limits");
+            if (craftSection != null) {
+                for (String key : craftSection.getKeys(false)) {
+                    Material material = MaterialUtil.resolve(key);
+                    if (material == null) {
+                        logger.warning("utilities.global-craft-limits: '" + key + "' is not an item on this server version. Skipping it.");
+                        continue;
+                    }
+                    settings.setGlobalCraftLimit(material, Math.max(0, craftSection.getInt(key, 0)));
+                }
+            }
+
+            // Presets
+            settings.setActivePreset(c.getString("presets.active", ""));
+            settings.setBroadcastPresetSwitch(c.getBoolean("presets.broadcast-on-switch", true));
         }
     }
 
@@ -149,6 +195,50 @@ public final class ConfigManager {
             c.set("combat.disable-elytra", settings.combatBlockElytra());
             c.set("combat.disable-fireworks", settings.combatBlockFireworks());
             c.set("combat.disable-riptide", settings.combatBlockRiptide());
+
+            c.set("item-caps.check-mode", settings.capCheckMode().name());
+
+            c.set("enchant-caps.enabled", settings.enchantCapsEnabled());
+            ConfigurationSection enchantSection = c.getConfigurationSection("enchant-caps.limits");
+            if (enchantSection == null) {
+                enchantSection = c.createSection("enchant-caps.limits");
+            }
+            Map<String, Integer> enchantCaps = settings.enchantCaps();
+            for (String key : enchantSection.getKeys(false)) {
+                if (!enchantCaps.containsKey(key)) {
+                    enchantSection.set(key, null);
+                }
+            }
+            for (Map.Entry<String, Integer> entry : enchantCaps.entrySet()) {
+                enchantSection.set(entry.getKey(), entry.getValue());
+            }
+
+            c.set("damage-caps.mace.enabled", settings.maceCapEnabled());
+            c.set("damage-caps.mace.max-damage", settings.maceCap());
+            c.set("damage-caps.explosion.enabled", settings.explosionCapEnabled());
+            c.set("damage-caps.explosion.max-damage", settings.explosionCap());
+
+            c.set("utilities.invisible-kills", settings.invisibleKills());
+            c.set("utilities.instant-villager-restock", settings.villagerRestock());
+            c.set("utilities.explosion-proof-items", settings.explosionProofItems());
+            c.set("utilities.global-craft-limits.enabled", settings.globalCraftLimitsEnabled());
+            ConfigurationSection craftSection = c.getConfigurationSection("utilities.global-craft-limits.limits");
+            if (craftSection == null) {
+                craftSection = c.createSection("utilities.global-craft-limits.limits");
+            }
+            Map<Material, Integer> craftLimits = settings.globalCraftLimits();
+            for (String key : craftSection.getKeys(false)) {
+                Material material = MaterialUtil.resolve(key);
+                if (material != null && (!craftLimits.containsKey(material) || !key.equals(material.name()))) {
+                    craftSection.set(key, null);
+                }
+            }
+            for (Map.Entry<Material, Integer> entry : craftLimits.entrySet()) {
+                craftSection.set(entry.getKey().name(), entry.getValue());
+            }
+
+            c.set("presets.active", settings.activePreset());
+            c.set("presets.broadcast-on-switch", settings.broadcastPresetSwitch());
 
             plugin.saveConfig();
         }

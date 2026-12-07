@@ -37,16 +37,30 @@ public final class Messages {
         YamlConfiguration loaded = YamlConfiguration.loadConfiguration(file);
         try (InputStream in = plugin.getResource("messages.yml")) {
             if (in != null) {
-                loaded.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8)));
+                YamlConfiguration defaults = YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
+                loaded.setDefaults(defaults);
+                // Add messages that are new in this version to an older messages.yml.
+                boolean missing = false;
+                for (String key : defaults.getKeys(true)) {
+                    if (!defaults.isConfigurationSection(key) && !loaded.isSet(key)) {
+                        loaded.set(key, defaults.get(key));
+                        missing = true;
+                    }
+                }
+                if (missing) {
+                    loaded.save(file);
+                }
             }
         } catch (java.io.IOException ex) {
-            plugin.getLogger().warning("Could not read default messages.yml: " + ex.getMessage());
+            plugin.getLogger().warning("Could not update messages.yml: " + ex.getMessage());
         }
         this.yaml = loaded;
     }
 
+    /** The message for a key. Falls back to the built-in default if messages.yml does not have it. */
     public String raw(String key) {
-        return yaml.getString(key, "");
+        String value = yaml.getString(key);
+        return value == null ? "" : value;
     }
 
     private TagResolver withPrefix(TagResolver... resolvers) {

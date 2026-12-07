@@ -6,6 +6,7 @@ if not exist paper-1.21.11.jar (
   pause
   exit /b
 )
-if exist "%~dp0build\libs\MetaGuard-1.0.0.jar" copy /y "%~dp0build\libs\MetaGuard-1.0.0.jar" "plugins\MetaGuard.jar" >nul
+for /f "delims=" %%f in ('dir /b /o-d "%~dp0build\libs\MetaGuard-*.jar" 2^>nul') do (copy /y "%~dp0build\libs\%%f" "plugins\MetaGuard.jar" >nul & goto copied)
+:copied
 java -Xms1G -Xmx2G -jar paper-1.21.11.jar --nogui
 pause

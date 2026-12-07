@@ -9,16 +9,30 @@ prefix: "<dark_gray>[<gradient:#ff5555:#ffaa00>MetaGuard</gradient><dark_gray>]<
 
 # ---------- Commands ----------
 no-permission: "<prefix><red>You don't have permission to do that."
-players-only: "<prefix><red>Only players can open the menu. Try <white>/mg help</white>."
+players-only: "<prefix><red>Only players can open menus. Try <white>/mg help</white>."
 reloaded: "<prefix><green>Config and messages reloaded."
 unknown-preset: "<prefix><red>Unknown preset <white><name></white>. Presets: <gray><list>"
 preset-applied: "<prefix><green>Preset <white><preset></white> applied and saved."
+preset-broadcast: "<prefix><gray>Server rules switched to <gold><preset></gold>! <click:run_command:'/mg kit'><hover:show_text:'<gray>Click to see the allowed gear'><green><u>Click here</u></green></hover></click> <gray>or run <white>/mg kit</white> to preview allowed gear."
+preset-saved: "<prefix><green>Saved the current rules as preset <white><preset></white>."
+preset-bad-name: "<prefix><red>Preset names can only use a-z, 0-9, - and _ (max 32)."
+preset-reserved: "<prefix><red><white><name></white> is a built-in name. Pick another one."
+preset-save-error: "<prefix><red>Could not save presets.yml. Check the console."
+preset-deleted: "<prefix><yellow>Deleted custom preset <white><name></white>."
+preset-not-custom: "<prefix><red>There is no custom preset called <white><name></white>."
+preset-list: "<prefix><gray>Presets: <white><list>"
 help:
   - "<gradient:#ff5555:#ffaa00><bold>MetaGuard</bold></gradient> <gray>v<version>"
   - "<yellow>/mg <gray>- Open the admin menu"
-  - "<yellow>/mg reload <gray>- Reload config.yml and messages.yml"
+  - "<yellow>/mg kit <gray>(or <yellow>/mg rules<gray>) - See the allowed gear and rules"
   - "<yellow>/mg preset <name> <gray>- Apply a preset (<list>)"
+  - "<yellow>/mg preset save <name> <gray>- Save the current rules as a preset"
+  - "<yellow>/mg preset delete <name> <gray>- Delete a custom preset"
   - "<yellow>/mg status <gray>- Show active limits and bans"
+  - "<yellow>/mg reload <gray>- Reload config.yml, messages.yml and presets.yml"
+help-player:
+  - "<gradient:#ff5555:#ffaa00><bold>MetaGuard</bold></gradient>"
+  - "<yellow>/mg kit <gray>(or <yellow>/mg rules<gray>) - See the allowed gear and rules"
 
 # ---------- Item caps ----------
 cap-full: "<prefix><red>You can't carry more than <white><limit></white> <item>."
@@ -31,6 +45,18 @@ item-banned: "<prefix><red><item> is banned on this server."
 crystal-banned: "<prefix><red>End crystals are disabled on this server."
 anchor-banned: "<prefix><red>Respawn anchors are disabled outside the Nether."
 armor-removed: "<prefix><red>Banned armor was taken off: <white><item></white>."
+
+# ---------- Enchant caps ----------
+enchant-lowered: "<yellow><item>: <white><enchant></white> lowered to <white><level></white>"
+enchant-removed: "<yellow><item>: <white><enchant></white> is not allowed and was removed"
+
+# ---------- Global craft limits ----------
+craft-limit-reached: "<prefix><red>The server limit for <white><item></white> has been reached (<white><limit></white> crafted)."
+craft-limit-one-at-a-time: "<prefix><yellow><item> has a server-wide limit. Craft it one at a time (no shift-click)."
+
+# ---------- Invisible kills ----------
+# Replaces the killer's name in the death message.
+invisible-killer: "<obfuscated>?????</obfuscated>"
 
 # ---------- Cooldowns ----------
 cooldown-active: "<prefix><red><item> is on cooldown for <white><time></white>."

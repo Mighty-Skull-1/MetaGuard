@@ -7,6 +7,8 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.PotionType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,6 +65,14 @@ public final class ItemBuilder {
     public ItemBuilder glow(boolean glow) {
         if (meta != null) {
             meta.setEnchantmentGlintOverride(glow ? Boolean.TRUE : null);
+        }
+        return this;
+    }
+
+    /** Sets the base potion type (for potions, splash potions and tipped arrows). */
+    public ItemBuilder potion(PotionType type) {
+        if (meta instanceof PotionMeta potionMeta && type != null) {
+            potionMeta.setBasePotionType(type);
         }
         return this;
     }
